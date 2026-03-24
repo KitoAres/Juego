@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKAMAYA - Conecta con tu mundo</title>
+    <style>
+        :root {
+            --primary-color: #d35400; 
+            --bg-dark: #1a1a1a;
+            --text-light: #f5f6fa;
+            --card-bg: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&q=80') center/cover;
+            text-align: center;
+            padding: 100px 20px;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        h1 span {
+            color: var(--primary-color);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 20px auto;
+            color: #b2bec3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            background-color: #111;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .hero-img {
+            flex: 1;
+            min-width: 300px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(211, 84, 0, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.02);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-top: 4px solid var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .card.featured {
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(211, 84, 0, 0.3);
+            transform: scale(1.03);
+            background: linear-gradient(145deg, #2d3436, #1a1a1a);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #dfe6e9;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .tag-container {
+            margin-top: auto;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #2d3436;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--primary-color);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(211, 84, 0, 0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 15px;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        #game-board {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(#2c3e50, #000); 
+            overflow: hidden;
+            border-radius: 8px;
+            border: 3px solid #111;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        #bird {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            font-size: 30px;
+            line-height: 40px;
+            left: 50px;
+            top: 150px;
+            z-index: 10;
+        }
+
+       
+        .monolito {
+            position: absolute;
+            width: 55px;
+            background: linear-gradient(90deg, #4b4b4b 0%, #7f8c8d 50%, #4b4b4b 100%);
+            border: 2px solid #2c3e50;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .monolito::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(0deg, 
+                transparent, 
+                transparent 15px, 
+                rgba(0,0,0,0.3) 16px, 
+                transparent 17px);
+        }
+
+        .monolito-top { border-radius: 0 0 8px 8px; }
+        .monolito-bottom { border-radius: 8px 8px 0 0; }
+
+        #score-board {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px #000;
+            z-index: 20;
+        }
+
+        #start-screen, #game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            color: white;
+        }
+
+        .play-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AKA<span>MAYA</span></h1>
+        <p class="subtitle">Conecta con tu mundo. Revalorizando la cultura Tiwanakota a través de la producción digital.</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="about-section">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Templo_de_Kalasasaya_a_socha_Monolito_Ponce_-_Tiwanaku_-_panoramio_%281%29.jpg" alt="Templo de Kalasasaya - Tiwanaku" class="hero-img">
+            <div class="about-text">
+                <h2>El legado en la era digital</h2>
+                <p>Nuestra campaña busca desmitificar que las culturas ancestrales están congeladas en el pasado. El Templo de Kalasasaya y el Monolito Ponce no son solo ruinas; son códigos visuales y espirituales.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Nuestros Pilares de Interculturalidad</h2>
+        
+        <div class="grid">
+            <div class="card featured">
+                <h3>💻 Ama ProgrAma</h3>
+                <p>Transformamos la simbología ancestral en activos digitales. Videojuegos y narrativa transmedia para globalizar la identidad sin perder la esencia.</p>
+                <div class="tag-container">
+                    <span class="tag">Producción Digital</span>
+                    <br>
+                    <button class="btn" onclick="abrirJuego()">▶ Jugar Demo</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧪 Cocina tu cultura</h3>
+                <p>Innovación gastronómica con ingredientes locales como pasakana y tayacha usando técnicas modernas.</p>
+                <div class="tag-container">
+                    <span class="tag">Gastronomía</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>👕 Costura tu identidad</h3>
+                <p>Materializamos la iconografía de Tiwanaku en merchandising cotidiano: tazas, poleras y accesorios.</p>
+                <div class="tag-container">
+                    <span class="tag">Diseño y Customización</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Proyecto Intercultural: Jhoel Ticona, Darwin Maldonado, Felicidad Mamani, Lizeth Mamani, Estefania Velasco.</p>
+        <p>Universidad Privada Franz Tamayo - 2026</p>
+    </footer>
+
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarJuego()">&times;</span>
+            <h2 style="color: var(--primary-color); margin-top: 0;">🦅 El Vuelo del Cóndor</h2>
+            
+            <div id="game-board" onmousedown="saltar()">
+                <div id="score-board">0</div>
+                <div id="bird">🦅</div>
+                
+                <div id="start-screen">
+                    <h3>¿Listo para volar?</h3>
+                    <button class="play-btn" onclick="iniciarPartida(event)">Empezar</button>
+                </div>
+
+                <div id="game-over-screen" style="display: none;">
+                    <h3 style="color: #e74c3c; font-size: 2rem; margin: 0;">¡Caíste!</h3>
+                    <p>Puntuación: <span id="final-score-text">0</span></p>
+                    <button class="play-btn" onclick="iniciarPartida(event)">Reintentar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('gameModal');
+        const bird = document.getElementById('bird');
+        const gameBoard = document.getElementById('game-board');
+        const scoreBoard = document.getElementById('score-board');
+        const startScreen = document.getElementById('start-screen');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const finalScoreText = document.getElementById('final-score-text');
+
+        let isGameOver = true;
+        let birdTop = 150;
+        let gravity = 2; 
+        let isJumping = false;
+        let gameTimerId;
+        let obstacleTimerId;
+        let obstacles = [];
+
+        function abrirJuego() { modal.style.display = "flex"; resetGameUI(); }
+        function cerrarJuego() { modal.style.display = "none"; isGameOver = true; clearInterval(gameTimerId); clearInterval(obstacleTimerId); }
+
+        function resetGameUI() {
+            startScreen.style.display = "flex";
+            gameOverScreen.style.display = "none";
+            birdTop = 150;
+            bird.style.top = birdTop + 'px';
+            scoreBoard.innerHTML = "0"; 
+            obstacles.forEach(obs => {
+                if(obs.topPipe.parentNode) obs.topPipe.parentNode.removeChild(obs.topPipe);
+                if(obs.bottomPipe.parentNode) obs.bottomPipe.parentNode.removeChild(obs.bottomPipe);
+            });
+            obstacles = [];
+        }
+
+        function iniciarPartida(e) {
+            e.stopPropagation();
+            isGameOver = false;
+            resetGameUI();
+            startScreen.style.display = "none";
+            gameTimerId = setInterval(gameLoop, 20);
+            generarObstaculo();
+            obstacleTimerId = setInterval(generarObstaculo, 1800);
+        }
+
+        function saltar() {
+            if (isGameOver) return;
+            isJumping = true;
+            let jumpCount = 0;
+            let jumpTimerId = setInterval(function () {
+                birdTop -= 4.5; 
+                bird.style.top = birdTop + 'px';
+                if (jumpCount > 10 || birdTop < 0) { clearInterval(jumpTimerId); isJumping = false; }
+                jumpCount++;
+            }, 20);
+        }
+
+        function gameLoop() {
+            if (isGameOver) return;
+            if (!isJumping) { birdTop += gravity; bird.style.top = birdTop + 'px'; }
+            if (birdTop > 360) terminarJuego();
+
+            for (let i = 0; i < obstacles.length; i++) {
+                let obs = obstacles[i];
+                obs.left -= 3.5;
+                obs.topPipe.style.left = obs.left + 'px';
+                obs.bottomPipe.style.left = obs.left + 'px';
+
+        
+
+                if (obs.left < -60) {
+                    obs.topPipe.parentNode.removeChild(obs.topPipe);
+                    obs.bottomPipe.parentNode.removeChild(obs.bottomPipe);
+                    obstacles.splice(i, 1); i--; continue;
+                }
+
+                let birdRect = bird.getBoundingClientRect();
+                let topRect = obs.topPipe.getBoundingClientRect();
+                let bottomRect = obs.bottomPipe.getBoundingClientRect();
+
+                // Colisiones más justas
+                if (birdRect.right > topRect.left + 5 && birdRect.left < topRect.right - 5 && birdRect.top < topRect.bottom) terminarJuego();
+                if (birdRect.right > bottomRect.left + 5 && birdRect.left < bottomRect.right - 5 && birdRect.bottom > bottomRect.top) terminarJuego();
+            }
+        }
+
+        function generarObstaculo() {
+            if (isGameOver) return;
+            let obstacleLeft = 400;
+            let randomHeight = Math.random() * 150 + 40;
+            let gap = 145; // Hueco más grande para que sea más fácil pasar
+
+            const topPipe = document.createElement('div');
+            const bottomPipe = document.createElement('div');
+            topPipe.classList.add('monolito', 'monolito-top');
+            bottomPipe.classList.add('monolito', 'monolito-bottom');
+
+            topPipe.style.left = obstacleLeft + 'px';
+            topPipe.style.height = randomHeight + 'px';
+            topPipe.style.top = 0;
+
+            bottomPipe.style.left = obstacleLeft + 'px';
+            bottomPipe.style.height = (400 - randomHeight - gap) + 'px';
+            bottomPipe.style.bottom = 0;
+
+            gameBoard.appendChild(topPipe);
+            gameBoard.appendChild(bottomPipe);
+            obstacles.push({ left: obstacleLeft, topPipe: topPipe, bottomPipe: bottomPipe });
+        }
+
+        function terminarJuego() {
+            isGameOver = true;
+            clearInterval(gameTimerId);
+            clearInterval(obstacleTimerId);
+            gameOverScreen.style.display = "flex";
+            finalScoreText.innerHTML = "0"; // Final score siempre muestra 0
+        }
+
+        document.addEventListener('keydown', (e) => { if (e.code === 'Space' && modal.style.display === 'flex') saltar(); });
+    </script>
+</body>
+</html>
